@@ -1,0 +1,160 @@
+{% load custom_filters %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #89cff0, #e29fcc); /* soft blue to pink */
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #5a5aaf; /* muted blue */
+            margin-bottom: 30px;
+        }
+
+        p {
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #7b5ea6; /* purple-ish */
+        }
+
+        p a {
+            color: #e29fcc; /* pink */
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        p a:hover {
+            text-decoration: underline;
+        }
+
+        a {
+            color: #5a5aaf;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto 40px auto;
+            border-collapse: collapse;
+            background-color: #fff0f6; /* very light pink */
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(226, 159, 204, 0.4);
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 18px;
+            text-align: left;
+            border-bottom: 1px solid #d3a0c9; /* pinkish border */
+            font-size: 15px;
+        }
+
+        thead {
+            background-color: #ba70cc; /* medium purple-pink */
+            color: white;
+            font-weight: 700;
+        }
+
+        tbody tr:hover {
+            background-color: #f5d7e9; /* light pink highlight */
+        }
+
+        /* Action links */
+        td a {
+            color: #5a5aaf;
+            margin-right: 12px;
+            font-weight: 600;
+        }
+
+        td a:last-child {
+            margin-right: 0;
+        }
+
+        /* Submit link */
+        td a[href*="submit"] {
+            color: #e29fcc; /* pink */
+            font-weight: 700;
+        }
+
+        /* Messages */
+        ul {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-left: 20px;
+            color: #2c7be5; /* blue */
+            font-weight: 700;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Assignments</h1>
+    <p>Welcome, {{ user.username }} ({{ user.profile.role|title }}) | <a href="{% url 'logout' %}">Logout</a></p>
+
+    {% if user.profile.role == 'teacher' %}
+        <p><a href="{% url 'assignment_create' %}">Add New Assignment</a></p>
+    {% endif %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Due Date</th>
+                {% if user.profile.role == 'student' %}
+                <th>Status</th>
+                <th>Action</th>
+                {% else %}
+                <th>Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for assignment in assignments %}
+            <tr>
+                <td>{{ assignment.title }}</td>
+                <td>{{ assignment.due_date }}</td>
+                {% if user.profile.role == 'student' %}
+                    <td>{{ status|get_item:assignment.id }}</td>
+                    <td>
+                        {% if status|get_item:assignment.id == "Pending" %}
+                            <a href="{% url 'submit_assignment' assignment.id %}">Submit</a>
+                        {% else %}
+                            Submitted
+                        {% endif %}
+                    </td>
+                {% else %}
+                    <td>
+                        <a href="{% url 'assignment_edit' assignment.id %}">Edit</a> |
+                        <a href="{% url 'assignment_delete' assignment.id %}">Delete</a>
+                    </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" style="text-align:center; padding: 20px;">No assignments found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if messages %}
+        <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

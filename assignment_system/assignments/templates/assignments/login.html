@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #89cff0, #e29fcc); /* soft blue to pink */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+            margin: 0;
+            color: #333;
+        }
+
+        form {
+            background-color: #fff0f6; /* light pink */
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(226, 159, 204, 0.4);
+            width: 320px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #5a5aaf; /* muted blue */
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: 600;
+            color: #7b5ea6; /* purple-ish */
+        }
+
+        input[type=text],
+        input[type=password] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-top: 6px;
+            border: 1px solid #d3a0c9;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input[type=text]:focus,
+        input[type=password]:focus {
+            border-color: #5a5aaf;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            background-color: #5a5aaf;
+            color: white;
+            padding: 10px 0;
+            margin-top: 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #3d3d7a;
+        }
+
+        p {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 15px;
+            color: #7b5ea6;
+        }
+
+        p a {
+            color: #e29fcc; /* pink */
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        p a:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            margin-top: 15px;
+            padding-left: 20px;
+            color: #d9534f;
+            font-weight: 600;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <h2>Login</h2>
+        <label>Username:</label>
+        <input type="text" name="username" required>
+        
+        <label>Password:</label>
+        <input type="password" name="password" required>
+        
+        <button type="submit">Login</button>
+        <p>Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+        {% if messages %}
+            <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    </form>
+</body>
+</html>

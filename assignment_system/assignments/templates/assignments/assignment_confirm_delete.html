@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirm Delete Assignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #d291bc, #957dad);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+            margin: 0;
+            color: #333;
+        }
+        .confirm-box {
+            background-color: #fff0f6;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(149, 125, 173, 0.4);
+            width: 350px;
+            text-align: center;
+        }
+        h2 {
+            color: #7e5a9b;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #5a2a6a;
+        }
+        form button {
+            background-color: #ba70cc;
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            margin: 0 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        form button.cancel {
+            background-color: #957dad;
+        }
+        form button:hover {
+            background-color: #915ca9;
+        }
+        form button.cancel:hover {
+            background-color: #6f5780;
+        }
+        a {
+            text-decoration: none;
+            color: #957dad;
+            font-weight: 600;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="confirm-box">
+        <h2>Delete Assignment</h2>
+        <p>Are you sure you want to delete the assignment "<strong>{{ assignment.title }}</strong>"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Yes, Delete</button>
+            <a href="{% url 'assignment_list' %}">
+                <button type="button" class="cancel">Cancel</button>
+            </a>
+        </form>
+    </div>
+</body>
+</html>

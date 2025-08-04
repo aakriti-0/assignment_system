@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Submitted Assignments</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+        th { background-color: #7b5ea6; color: white; }
+        tr:nth-child(even) { background-color: #f0f0f0; }
+        a { color: #7b5ea6; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>My Submitted Assignments</h1>
+    {% if submissions %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Assignment Title</th>
+                    <th>Submitted At</th>
+                    <th>Download</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for submission in submissions %}
+                <tr>
+                    <td>{{ submission.assignment.title }}</td>
+                    <td>{{ submission.submitted_at|date:"M d, Y H:i" }}</td>
+                    <td>
+                        <a href="{{ submission.submitted_file.url }}" download>Download</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You have not submitted any assignments yet.</p>
+    {% endif %}
+</body>
+</html>

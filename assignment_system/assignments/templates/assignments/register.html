@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #d291bc, #957dad);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+            margin: 0;
+            color: #333;
+        }
+
+        form {
+            background-color: #fff0f6;
+            padding: 20px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(149, 125, 173, 0.4);
+            width: 420px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #7e5a9b;
+        }
+
+        /* Horizontal form layout */
+        .form-field {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            flex: 0 0 120px;
+            font-weight: 600;
+            color: #7e5a9b;
+            text-align: right;
+            margin-right: 15px;
+        }
+
+        input[type=text],
+        input[type=email],
+        input[type=password],
+        select {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #d3a0c9;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        input[type=text]:focus,
+        input[type=email]:focus,
+        input[type=password]:focus,
+        select:focus {
+            border-color: #957dad;
+            outline: none;
+        }
+
+        /* Error messages for individual fields */
+        .errorlist {
+            margin-left: 135px; /* align under inputs */
+            color: #d9534f;
+            font-weight: 600;
+            font-size: 13px;
+            margin-top: 3px;
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        button {
+            width: 100%;
+            background-color: #ba70cc;
+            color: white;
+            padding: 10px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #915ca9;
+        }
+
+        p {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 15px;
+            color: #7e5a9b;
+        }
+
+        p a {
+            color: #ba70cc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        p a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <h2>Register</h2>
+
+        {% for field in form %}
+            <div class="form-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+            </div>
+            {% if field.errors %}
+                {{ field.errors }}
+            {% endif %}
+        {% endfor %}
+
+        <button type="submit">Register</button>
+
+        <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+    </form>
+</body>
+</html>

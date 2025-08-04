@@ -1,0 +1,17 @@
+<h2>Your Assignments (Earliest Deadline First)</h2>
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Due Date</th>
+        <th>Status</th>
+    </tr>
+    {% for assignment in assignments %}
+    <tr>
+        <td>{{ assignment.title }}</td>
+        <td>{{ assignment.due_date }}</td>
+        <td>{{ status|get_item:assignment.id }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No assignments found.</td></tr>
+    {% endfor %}
+</table>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Assignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #89cff0, #e29fcc); /* blue to pink */
+            margin: 0;
+            padding: 30px;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+        }
+
+        .container {
+            background-color: #fff0f6; /* light pink */
+            padding: 30px 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(226, 159, 204, 0.5);
+            width: 450px; /* wider for horizontal layout */
+        }
+
+        h2 {
+            text-align: center;
+            color: #5a5aaf; /* muted blue */
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Horizontal layout for label and input */
+        .form-field {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        label {
+            flex: 0 0 120px; /* fixed width for labels */
+            font-weight: 600;
+            color: #7b5ea6;
+            margin-right: 15px;
+            text-align: right;
+        }
+
+        input[type=text],
+        input[type=date],
+        textarea,
+        select {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #d3a0c9;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+
+        input[type=text]:focus,
+        input[type=date]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #5a5aaf;
+            outline: none;
+        }
+
+        /* Help text below input */
+        .help-text {
+            color: #7b5ea6;
+            font-size: 12px;
+            margin-left: 135px; /* label width + margin */
+            margin-top: 2px;
+            margin-bottom: 6px;
+        }
+
+        /* Error text below input */
+        .error-text {
+            color: #d9534f;
+            font-size: 13px;
+            margin-left: 135px;
+            margin-top: 2px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        button {
+            background-color: #5a5aaf;
+            color: white;
+            padding: 12px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #3d3d7a;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #7b5ea6;
+        }
+
+        p a {
+            color: #e29fcc;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        p a:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            margin-top: 15px;
+            padding-left: 20px;
+            color: #d9534f;
+            font-weight: 600;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Assignment</h2>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+
+                {% if field.help_text %}
+                    <div class="help-text">{{ field.help_text }}</div>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <div class="error-text">{{ error }}</div>
+                {% endfor %}
+            {% endfor %}
+
+            <button type="submit">{% if form.instance.pk %}Update{% else %}Create{% endif %}</button>
+        </form>
+
+        <p><a href="{% url 'assignment_list' %}">Back to Assignment List</a></p>
+
+        {% if messages %}
+            <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</body>
+</html>
